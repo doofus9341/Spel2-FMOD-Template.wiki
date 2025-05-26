@@ -1,0 +1,42 @@
+# Overview
+When adding custom music to an area, you will likely want to mute any vanilla music that might be playing. These methods are by no means exhaustive, but do list a few different ways to mute vanilla music. Each method will have slightly different benefits and drawbacks.
+
+## Muting vanilla music the easy way
+The easiest method to mute vanilla music is to stop the `main_backgroundtrack` from playing with `game_manager.music.main_backgroundtrack.playing` = `false`.
+This completely mutes all music and ambience which may be undesirable for certain scenarios. Additionally the game may randomly restart the music, though the vanilla sound callback should catch most instances.
+By hooking the creation of the `BGM_master` sound using `set_vanilla_sound_callback`, you won't need to create any `POST_UPDATE`
+callbacks.
+
+```lua
+set_vanilla_sound_callback(VANILLA_SOUND.BGM_BGM_MASTER, VANILLA_SOUND_CALLBACK_TYPE.STARTED, function()
+	game_manager.music.main_backgroundtrack.playing = false
+end)
+```
+
+Note that you may want a `nil` check before setting `game_manager.music.main_backgroundtrack.playing`, since it will be nil if no music is currently playing.
+
+This method will COMPLETELY mute all music and ambience. This includes normal music, dark level music, front and back layer ambience, ghost ambience,
+shop music, and anger music.
+
+
+## TODO
+```lua
+-- Get the event description for event:/BGM/BGM_master using its FMOD GUID
+event_desc = get_event_by_id("{c8e06fe2-f2df-4f57-87a8-1fb71733c925}")
+-- Create a second instance of the BGM_master
+inst = event_desc:createInstance()
+--[[
+Starting the instance will exceed the FMOD Studio max instances property of the BGM master.
+This steals a voice from the existing event instance forcing it to become virtual (i.e. it mutes and stops mixing)
+]]
+inst:start()
+--[[
+We need to do a little bit more to completely mute the new instance, since shop music is on a seperate parameter sheet and will still play since the default value of current_shop_type is 0 which is valid
+]]
+inst:setParameterByName("current_shop_type", 11)
+
+-- Unmuting the original BGM_master can be done by stopping and releasing our event instance
+inst:stop()
+inst:release()
+inst = nil
+```
