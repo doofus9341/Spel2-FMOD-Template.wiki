@@ -28,7 +28,7 @@ event_desc = get_event_by_id("{c8e06fe2-f2df-4f57-87a8-1fb71733c925}")
 -- Create a second instance of the BGM_master
 inst = event_desc:createInstance()
 --[[
-Starting the instance will exceed the FMOD Studio max instances property of the BGM master,
+Starting the instance will exceed the FMOD Studio max instances property of the BGM_master,
 effectively muting it since the event has voice stealing enabled.
 ]]
 inst:start()
