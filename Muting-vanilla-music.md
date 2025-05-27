@@ -1,7 +1,7 @@
 # Overview
 When adding custom music to an area, you will likely want to mute any vanilla music that might be playing. These methods are by no means exhaustive, but do list a few different ways to mute vanilla music. Each method will have slightly different benefits and drawbacks.
 
-## Muting vanilla music the easy way
+## Muting vanilla music by stopping the backgroundtrack
 The easiest method to mute vanilla music is to stop the `main_backgroundtrack` from playing with `game_manager.music.main_backgroundtrack.playing` = `false`.
 This completely mutes all music and ambience which may be undesirable for certain scenarios. Additionally the game may randomly restart the music, though the vanilla sound callback should catch most instances.
 By hooking the creation of the `BGM_master` sound using `set_vanilla_sound_callback`, you won't need to create any `POST_UPDATE`
@@ -19,7 +19,7 @@ This method will COMPLETELY mute all music and ambience. This includes normal mu
 shop music, and anger music.
 
 
-## TODO
+## Muting vanilla music by abusing FMOD voice stealing
 ```lua
 -- Get the event description for event:/BGM/BGM_master using its FMOD GUID
 event_desc = get_event_by_id("{c8e06fe2-f2df-4f57-87a8-1fb71733c925}")
