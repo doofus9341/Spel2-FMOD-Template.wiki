@@ -33,7 +33,9 @@ effectively muting it since the event has voice stealing enabled.
 ]]
 inst:start()
 --[[
-We need to do a little bit more to completely mute the new instance, since shop music is on a separate parameter sheet and will still play since the default value of current_shop_type is 0 which is valid
+We need to do a little bit more to completely mute the new instance.
+Shop music is on a separate parameter sheet and will still play,
+since the default value of current_shop_type is 0 which is valid.
 ]]
 inst:setParameterByName("current_shop_type", 11)
 ```
