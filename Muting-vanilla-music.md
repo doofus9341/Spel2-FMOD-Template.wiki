@@ -44,8 +44,8 @@ Unmuting vanilla music is fairly simple and can be done by stopping the new BGM_
 
 ```lua
 -- Unmuting the original BGM_master can be done by stopping and releasing our event instance
-inst:stop()
 inst:release()
+inst:stop()
 inst = nil
 ```
 
