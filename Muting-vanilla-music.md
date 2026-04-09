@@ -50,3 +50,6 @@ inst = nil
 ```
 
 The same event instance can simply be started again to mute any older instances. One benefit of muting vanilla music this way is that once the new event instance is stopped, the older instance will not start playing from the beginning and instead unmute.
+
+## Muting with parameters
+TODO.
