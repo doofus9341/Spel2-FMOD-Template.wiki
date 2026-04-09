@@ -1,5 +1,5 @@
 # Overview
-Spelunky 2 uses FMOD Studio version **2.02.03** as its sound effects engine. In order to create new sounds for Spelunky 2 that can be used with the FMOD Studio api, the globally unique identifiers (GUID) for the mix busses and master bus must match those of the games master bank.
+Spelunky 2 uses FMOD Studio version **2.02.03** as its sound effects engine. In order to create new sounds for Spelunky 2 that can be used with the FMOD Studio api, the globally unique identifiers (GUID) for the mix buses and master bus must match those of the games master bank.
 
 FMOD Studio does not provide a user interface to easily edit GUIDs. In order to make it easy to create new sounds for Spelunky 2, Spel2-FMOD-Template is configured with the correct GUIDs.
 
