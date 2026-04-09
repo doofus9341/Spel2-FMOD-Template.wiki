@@ -1,9 +1,10 @@
-## FMOD Studio Events Crash Course
+# Creating your first event
 Every sound or piece of music in Spelunky 2 is an event. Events are instanceable units of sound content that you can trigger, control, and stop using game code.
+
+## FMOD Studio Events Crash Course
 
 An event can be simple sound or music that plays once, and does not loop. Events can also contain looping audio, complex behavior such as dynamic music, or audio that changes depending on the event instances parameter values.
 
-### Event Concepts
 FMOD Studio has two key concepts relating to events: event descriptions, and event instances.
 
 Event descriptions are analogous to a blueprint for an event since they contain the events metadata. Event descriptions are used to create instances of the event, control the whether the events audio sample data is loaded into memory, or query information about the events parameters.
@@ -30,6 +31,10 @@ Event instances can be thought of as a copy of an event that can be played and c
 3. You will need to get the GUID of your event which is necessary to play it in-game. There are two methods to get the GUID of your event.
 * Right click the event, select **Copy GUID**
 * Select File > Export GUIDs... which will export all of the GUIDs of events in your project into a text file.
+
+## Playing your new event in-game
+
+TODO.
 
 # Muting vanilla music
 When adding custom music to an area, you will likely want to mute any vanilla music that might be playing. These methods are by no means exhaustive, but do include a few different methods to mute vanilla music.
