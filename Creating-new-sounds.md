@@ -13,7 +13,7 @@ Event instances can be thought of as a copy of an event that can be played and c
 ## Creating a simple event
 1. In the Spel2-FMOD-Template is a folder called spelunky2-mods. This is a blank template project that contains all of the necessary mixer content such as Group Buses and Return Buses that allow you to route audio into Spelunky 2's mixer.
 2. Open **spelunky2-mods.fspro** in FMOD Studio.
-3. In FMOD Studio, select File > Save As. In the save dialogue, give the project a new name such as the name of your mod.
+3. In FMOD Studio, select File > Save As. In the save dialogue, give the project a new name such as the name of your mod. The project will now be saved into a new folder with the name you chose, as _[name]_.fspro.
 4. In the **Banks** tab of the event editor, right click and create a new bank. Name it something such as _MyMod_ or _MyMod_Music_. This is important since it is where you will assign the events that you will create next.
 5. Go back to the **Events** tab of the event editor. Right click, select **New event** and give it a name.
 6. The event you created is currently `#unassigned` and will not be built with your Bank. To assign it to a Bank, right click the event, select **Assign to Bank** and browse to the Bank you created earlier.
