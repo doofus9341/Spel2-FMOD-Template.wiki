@@ -12,6 +12,7 @@ TODO:
 ``prinspect(FMOD_LOAD_BANK_FLAGS)``
 
 
+### NOTE: The bank file path will differ depending on whether you are loading the bank through Overlunky (scripts/console), or a mod.
 ```
 bank = load_bank("your_bank.bank", FMOD_LOAD_BANK_FLAGS.NONBLOCKING)
 
