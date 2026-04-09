@@ -15,7 +15,7 @@ FMOD Studio can be downloaded from the official [FMOD website](https://www.fmod.
 ### Notes:
 - FMOD Studio projects are backwards and forwards compatible within the same major version (2.02.xx). However to avoid any potential issues, it is recommended to install the same version of FMOD Studio that Spelunky 2 uses: **2.02.03**.
 
-## Downloading the FMOD Studio Project Template
+## Downloading the FMOD Studio Template Project
 1. Navigate to the Code page Spel2-FMOD-Template.
 2. Above the list of files, select Code.
 3. Click **Download Zip**.
