@@ -3,6 +3,7 @@ Every sound or piece of music in Spelunky 2 is an event. Events are instanceable
 
 An event can be simple sound or music that plays once, and does not loop. Events can also contain looping audio, complex behavior such as dynamic music, or audio that changes depending on the event instances parameter values.
 
+### Event Concepts
 FMOD Studio has two key concepts relating to events: event descriptions, and event instances.
 
 Event descriptions are analogous to a blueprint for an event since they contain the events metadata. Event descriptions are used to create instances of the event, control the whether the events audio sample data is loaded into memory, or query information about the events parameters.
