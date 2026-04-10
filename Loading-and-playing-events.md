@@ -51,11 +51,11 @@ bank = load_bank("banks/Desktop/my_bank.bank", FMOD_LOAD_BANK_FLAGS.NONBLOCKING)
 ## Loading sample data
 Before loading the sample data, ensure the bank has finished loading using `get_loading_state()`.
 
+`get_loading_state()` returns an enum: `FMOD_LOADING_STATE`.
+
 ```lua
 optional<FMODStudio::LoadingState> bank:get_loading_state()
 ```
-
-`get_loading_state()` returns an enum: `FMOD_LOADING_STATE`.
 
 <br/>
 
