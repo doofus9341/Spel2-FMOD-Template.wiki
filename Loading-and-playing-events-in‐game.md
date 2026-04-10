@@ -1,4 +1,3 @@
-# Loading and playing events in-game
 This page assumes that you have already done the following:
 - Created an event in FMOD studio.
 - Built the bank file.
