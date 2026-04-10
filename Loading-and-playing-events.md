@@ -35,7 +35,7 @@ Example of a load bank command:
 bank = load_bank("banks/Desktop/my_bank.bank", FMOD_LOAD_BANK_FLAGS.NONBLOCKING)
 ```
 
-### NOTES:
+### NOTES
 - The bank file path will differ depending on whether you are loading the bank through Overlunky (scripts/console), or a mod.
     - For mods, the bank path will be relative to the root directory of your mod.
     - For Overlunky scripts or the console, the bank path will be relative to its path in the Scripts folder.
@@ -106,7 +106,7 @@ optional<FMODStudio::LoadingState> bank:get_sample_loading_state()
 
 Once the sample data has finished loading, you're ready to play the event.
 
-### NOTES:
+### NOTES
 - If you want to display the loading state of a banks metadata or sample data, you can use `enum_get_name` which returns a string.
 ```lua
 enum_get_name(FMOD_LOADING_STATE, bank:get_loading_state())
