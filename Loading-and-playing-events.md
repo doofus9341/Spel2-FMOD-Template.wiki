@@ -57,6 +57,8 @@ optional<FMODStudio::LoadingState> bank:get_loading_state()
 
 `get_loading_state()` returns an enum: `FMOD_LOADING_STATE`.
 
+<br/>
+
 `FMOD_LOADING_STATE` is an enum with the following enumerators
 
 | State | Description |
