@@ -90,6 +90,8 @@ if metadata_loading_state == FMOD_LOADING_STATE.LOADED then
 end
 ```
 
+<br/>
+
 Once the bank has finished loading, you can start loading the sample data using `load_sample_data()` which returns a boolean.
 
 ```lua
@@ -103,8 +105,6 @@ Just like the metadata loading state, you can check the loading state of sample 
 ```lua
 optional<FMODStudio::LoadingState> bank:get_sample_loading_state()
 ```
-
-<br/>
 
 Once the sample data has finished loading, you're ready to play the event.
 
