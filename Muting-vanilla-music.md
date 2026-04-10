@@ -1,4 +1,3 @@
-# Muting vanilla music
 When adding custom music to an area, you will likely want to mute any vanilla music that might be playing. These methods are by no means exhaustive, but do include a few different methods to mute vanilla music.
 
 ## Stopping the main_backgroundtrack to mute vanilla music
