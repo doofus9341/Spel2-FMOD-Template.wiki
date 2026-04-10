@@ -40,7 +40,7 @@ bank = load_bank("banks/Desktop/my_bank.bank", FMOD_LOAD_BANK_FLAGS.NONBLOCKING)
 ### NOTES:
 - The bank file path will differ depending on whether you are loading the bank through Overlunky (scripts/console), or a mod.
     - For mods, the bank path will be relative to the root directory of your mod.
-    - For Overlunky scripts or the console, the bank path will be relative to TODO.
+    - For Overlunky scripts or the console, the bank path will be relative to its path in the Scripts folder.
 
 - Unsure whether you should use NORMAL or NONBLOCKING to load the bank?
     - NORMAL blocks the thread until the bank finishes loading. You can think of this as telling the game to drop everything its doing until the bank file finishes loading.
