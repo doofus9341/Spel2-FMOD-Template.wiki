@@ -1,4 +1,3 @@
-## Introduction
 In order to create new sounds for Spelunky 2 that can be used with the FMOD Studio api, you must install FMOD Studio.
 
 You will need to sign up, or sign in to an existing account in order to view the FMOD Studio downloads.
