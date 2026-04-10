@@ -6,7 +6,6 @@ This page assumes that you have already done the following:
 - Copied the bank file into your mod/scripts folder.
 
 ## Loading the bank
-
 In order to play an FMOD event, you must first load the bank that the event was assigned to.
 
 FMOD Banks can be loaded with the following command:
@@ -51,11 +50,10 @@ bank = load_bank("banks/Desktop/my_bank.bank", FMOD_LOAD_BANK_FLAGS.NONBLOCKING)
 <br/>
 
 ## Loading sample data
-
-Before loading the sample data, ensure bank has finished loading using `get_loading_state()`.
+Before loading the sample data, ensure the bank has finished loading using `get_loading_state()`.
 
 ```lua
-bank:get_loading_state()
+optional<FMODStudio::LoadingState> bank:get_loading_state()
 ```
 
 `get_loading_state()` returns an enum: `FMOD_LOADING_STATE`.
@@ -70,13 +68,16 @@ bank:get_loading_state()
 | LOADED | Loaded and ready to play. |
 | ERROR | Failed to load. |
 
+```lua
+bank:load_sample_data()
+```
+
+### NOTES:
+- If you want to display the loading state of a banks metadata or sample data, you can use `enum_get_name` which returns a string.
+```lua
 enum_get_name(FMOD_LOADING_STATE, bank:get_loading_state())
 
-
-```
 enum_get_name(FMOD_LOADING_STATE, bank:get_sample_loading_state())
-
-bank:load_sample_data()
 ```
 
 <br/>
