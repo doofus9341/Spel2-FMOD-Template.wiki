@@ -1,9 +1,9 @@
 # Loading and playing events in-game
 This page assumes that you have already done the following:
 - Created an event in FMOD studio.
-- Gotten the GUID of the event that you wish to play; or optionally, exported your FMOD Studio projects `GUIDs.txt`.
 - Built the bank file.
-- Copied the bank file into your mods folder.
+- Gotten the GUID of the event that you wish to play; or optionally, exported your FMOD Studio projects `GUIDs.txt`.
+- Copied the bank file into your mod/scripts folder.
 
 ## Loading the bank
 
@@ -15,10 +15,12 @@ FMOD Banks can be loaded with the following command:
 optional<CustomBank> load_bank(string path, FMODStudio::LoadBankFlags flags)
 ```
 
-| Parameter | Parameter Description | Example |
-| --- | --- | --- |
-| path | Relative file path string to the bank file. | `"banks/Desktop/my_bank.bank"` |
-| flags | An enum that is accessible through the global `FMOD_LOAD_BANK_FLAGS`. | `FMOD_LOAD_BANK_FLAGS.NORMAL` |
+| Parameter | Type | Description | Example |
+| --- | --- | --- | --- |
+| path | string | Relative file path string to the bank file. | `"banks/Desktop/my_bank.bank"` |
+| flags | FMODStudio::LoadBankFlags | An enum that is accessible through the global `FMOD_LOAD_BANK_FLAGS`. | `FMOD_LOAD_BANK_FLAGS.NORMAL` |
+
+<br/>
 
 `FMOD_LOAD_BANK_FLAGS` is an enum with the following enumerators
 
@@ -37,12 +39,16 @@ bank = load_bank("banks/Desktop/my_bank.bank", FMOD_LOAD_BANK_FLAGS.NONBLOCKING)
 
 ### NOTES:
 - The bank file path will differ depending on whether you are loading the bank through Overlunky (scripts/console), or a mod.
+    - For mods, the bank path will be relative to the root directory of your mod.
+    - For Overlunky scripts or the console, the bank path will be relative to TODO.
 
 - Unsure whether you should use NORMAL or NONBLOCKING to load the bank?
     - NORMAL blocks the thread until the bank finishes loading. You can think of this as telling the game to drop everything its doing until the bank file finishes loading.
     - NONBLOCKING loads the bank file asynchronously which does not block the thread. This has a minimal impact on performance, but won't be as fast as NORMAL.
 
 - You can view the `FMOD_LOAD_BANK_FLAGS` enum table in lua using ``prinspect(FMOD_LOAD_BANK_FLAGS)``
+
+<br/>
 
 ## Loading sample data
 
