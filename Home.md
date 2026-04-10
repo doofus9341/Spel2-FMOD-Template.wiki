@@ -9,6 +9,6 @@ Using FMOD Studio instead of the lower level API allows you to use real-time aud
 
 1. [[Setting up FMOD Studio|Setting-up-FMOD-Studio]]
 
-2. [[Creating an event|Creating-new-events]]
+2. [[Creating an event|Creating-events]]
 
-3. [[Loading and playing events|Loading-and-playing-events-in‐game]]
+3. [[Loading and playing events|Loading-and-playing-events]]
