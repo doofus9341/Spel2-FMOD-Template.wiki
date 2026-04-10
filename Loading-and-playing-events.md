@@ -52,9 +52,10 @@ bank = load_bank("banks/Desktop/my_bank.bank", FMOD_LOAD_BANK_FLAGS.NONBLOCKING)
 This assumes two things:
 - You wish to load all sample data contained in the bank at once.
     - A `CustomEventDescription` allows you to control the loading state of sample data for individual events rather than loading everything at once.
+    - It is worth noting that calling `CustomEventDescription:create_instance()` will automatically load the samples into memory, however there may be a noticable delay using this method.
 - You are not using streamed assets. If your event uses streamed assets, loading the sample data like this is not necessary.
 
-Before loading the sample data, ensure the bank has finished loading using `get_loading_state()`.
+Before loading the sample data, check whether the bank has finished loading using `get_loading_state()`.
 
 `get_loading_state()` returns an enum: `FMOD_LOADING_STATE`.
 
@@ -89,9 +90,21 @@ if metadata_loading_state == FMOD_LOADING_STATE.LOADED then
 end
 ```
 
+Once the bank has finished loading, you can start loading the sample data using `load_sample_data()` which returns a boolean.
+
 ```lua
-bank:load_sample_data()
+bool bank:load_sample_data()
 ```
+
+Just like the metadata loading state, you can check the loading state of sample data using `get_sample_loading_state()`.
+
+`get_sample_loading_state()` returns an enum: `FMOD_LOADING_STATE`.
+
+```lua
+optional<FMODStudio::LoadingState> bank:get_sample_loading_state()
+```
+
+Once the sample data has finished loading, you're ready to play the event.
 
 ### NOTES:
 - If you want to display the loading state of a banks metadata or sample data, you can use `enum_get_name` which returns a string.
@@ -104,6 +117,8 @@ enum_get_name(FMOD_LOADING_STATE, bank:get_sample_loading_state())
 <br/>
 
 ## Playing the event
+TODO
+
 ```
 event_description = get_event_by_id("{000000000-0000-0000-0000-000000000000}")
 
