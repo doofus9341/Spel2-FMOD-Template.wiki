@@ -1,4 +1,3 @@
-# Creating your first event
 Every sound or piece of music in Spelunky 2 is an event. Events are instanceable units of sound content that you can trigger, control, and stop using game code.
 
 ## FMOD Studio Events Crash Course
