@@ -11,33 +11,42 @@ In order to play an FMOD event, you must first load the bank that the event was 
 
 FMOD Banks can be loaded with the following command:
 
-``optional<CustomBank> load_bank(string path, FMODStudio::LoadBankFlags flags)``
+```lua
+optional<CustomBank> load_bank(string path, FMODStudio::LoadBankFlags flags)
+```
 
-Where path is a relative file path string to the bank file, for example `"./my_bank.bank"`.
+| Parameter | Parameter Description | Example |
+| --- | --- | --- |
+| path | Relative file path string to the bank file. | `"banks/Desktop/my_bank.bank"` |
+| flags | An enum that is accessible through the global `FMOD_LOAD_BANK_FLAGS`. | `FMOD_LOAD_BANK_FLAGS.NORMAL` |
 
-Flags is an enum. The enum is available in lua as FMOD_LOAD_BANK_FLAGS.
+`FMOD_LOAD_BANK_FLAGS` is an enum with the following enumerators
 
 | Flag | Description |
-| ------------- | ------------- |
+| --- | --- |
 | NORMAL | Standard behavior. The function will not return until the bank has finished loading. |
 | NONBLOCKING | Loading occurs asynchronously rather than immediately. Minimal performance impact. Probably the flag you should use in most cases. |
 | DECOMPRESS_SAMPLES | Force samples to decompress into memory when loaded, instead of staying compressed. Use NORMAL or NONBLOCKING instead. |
 | UNENCRYPTED | Ignore the encryption key specified by Studio::System::setAdvancedSettings when loading this bank. Use NORMAL or NONBLOCKING instead. |
 
-Example:
+Example of a load bank command:
 
-``bank = load_bank("file/path/to/your_bank.bank", FMOD_LOAD_BANK_FLAGS.NONBLOCKING)``
+```lua
+bank = load_bank("file/path/to/my_bank.bank", FMOD_LOAD_BANK_FLAGS.NONBLOCKING)
+```
 
 ### NOTES:
 - The bank file path will differ depending on whether you are loading the bank through Overlunky (scripts/console), or a mod.
 
-- Loading banks: NORMAL or NONBLOCKING? NORMAL blocks the thread until the bank finishes loading, whereas NONBLOCKING does not. You can think of NORMAL as telling the game to drop everything its doing until the bank file is loaded. NONBLOCKING on the other hand runs in the background and doesn't impact performance as much, but may be slower than NORMAL.
+- Unsure whether you should use NORMAL or NONBLOCKING to load the bank?
+    - NORMAL blocks the thread until the bank finishes loading. You can think of this as telling the game to drop everything its doing until the bank file finishes loading.
+    - NONBLOCKING loads the bank file asynchronously which does not block the thread. This has a minimal impact on performance, but won't be as fast as NORMAL.
 
-- Alternatively you can view the enum table in lua with the following command: ``prinspect(FMOD_LOAD_BANK_FLAGS)``
+- You can view the `FMOD_LOAD_BANK_FLAGS` enum table in lua using ``prinspect(FMOD_LOAD_BANK_FLAGS)``
 
 ## Loading sample data
 
-TODO
+Once the bank has finished loading which you can check with
 
 ```
 enum_get_name(FMOD_LOADING_STATE, bank:get_loading_state())
