@@ -32,7 +32,7 @@ optional<CustomBank> load_bank(string path, FMODStudio::LoadBankFlags flags)
 Example of a load bank command:
 
 ```lua
-bank = load_bank("file/path/to/my_bank.bank", FMOD_LOAD_BANK_FLAGS.NONBLOCKING)
+bank = load_bank("banks/Desktop/my_bank.bank", FMOD_LOAD_BANK_FLAGS.NONBLOCKING)
 ```
 
 ### NOTES:
