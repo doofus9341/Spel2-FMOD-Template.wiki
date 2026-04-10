@@ -49,6 +49,11 @@ bank = load_bank("banks/Desktop/my_bank.bank", FMOD_LOAD_BANK_FLAGS.NONBLOCKING)
 <br/>
 
 ## Loading sample data
+This assumes two things:
+- You wish to load all sample data contained in the bank at once.
+    - A `CustomEventDescription` allows you to control the loading state of sample data for individual events rather than loading everything at once.
+- You are not using streamed assets. If your event uses streamed assets, loading the sample data like this is not necessary.
+
 Before loading the sample data, ensure the bank has finished loading using `get_loading_state()`.
 
 `get_loading_state()` returns an enum: `FMOD_LOADING_STATE`.
@@ -68,6 +73,21 @@ optional<FMODStudio::LoadingState> bank:get_loading_state()
 | LOADING | Loading in progress. |
 | LOADED | Loaded and ready to play. |
 | ERROR | Failed to load. |
+
+Example of checking whether the bank has finished loading:
+```lua
+-- This would be running inside a callback like `ON.POST_UPDATE`
+local metadata_loading_state = bank:get_loading_state()
+
+if metadata_loading_state == FMOD_LOADING_STATE.LOADING then
+	print("Bank metadata loading...")
+end
+
+if metadata_loading_state == FMOD_LOADING_STATE.LOADED then
+	print("Bank metadata loaded!")
+	-- Do stuff; start loading sample data, maybe clear the callback, etc
+end
+```
 
 ```lua
 bank:load_sample_data()
