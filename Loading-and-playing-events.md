@@ -104,6 +104,8 @@ Just like the metadata loading state, you can check the loading state of sample 
 optional<FMODStudio::LoadingState> bank:get_sample_loading_state()
 ```
 
+<br/>
+
 Once the sample data has finished loading, you're ready to play the event.
 
 ### NOTES
