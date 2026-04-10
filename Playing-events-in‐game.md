@@ -52,15 +52,34 @@ bank = load_bank("banks/Desktop/my_bank.bank", FMOD_LOAD_BANK_FLAGS.NONBLOCKING)
 
 ## Loading sample data
 
-Once the bank has finished loading which you can check with
+Before loading the sample data, ensure bank has finished loading using `get_loading_state()`.
 
+```lua
+bank:get_loading_state()
 ```
+
+`get_loading_state()` returns an enum: `FMOD_LOADING_STATE`.
+
+`FMOD_LOADING_STATE` is an enum with the following enumerators
+
+| State | Description |
+| --- | --- |
+| UNLOADING | Currently unloading. |
+| UNLOADED | Not loaded. |
+| LOADING | Loading in progress. |
+| LOADED | Loaded and ready to play. |
+| ERROR | Failed to load. |
+
 enum_get_name(FMOD_LOADING_STATE, bank:get_loading_state())
 
+
+```
 enum_get_name(FMOD_LOADING_STATE, bank:get_sample_loading_state())
 
 bank:load_sample_data()
 ```
+
+<br/>
 
 ## Playing the event
 ```
