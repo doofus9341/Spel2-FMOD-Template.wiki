@@ -17,7 +17,7 @@ Event instances can be thought of as a copy of an event that can be played and c
 4. In the **Banks** tab of the event editor, right click and create a new bank. Name it something such as _MyMod_ or _MyMod_Music_. This is important since it is where you will assign the events that you will create next.
 5. Go back to the **Events** tab of the event editor. Right click, select **New event** and give it a name.
 6. The event you created is currently `#unassigned` and will not be built with your Bank. To assign it to a Bank, right click the event, select **Assign to Bank** and browse to the Bank you created earlier.
-7. Now that the event has been assigned to a bank, you can create the event. Select the event you created, and in the events tab click click to add a sheet. For this simple event, choose **Add Timeline Sheet**.
+7. Now that the event has been assigned to a bank, you can create the event. Select the event you created, and in the events tab click to add a sheet. For this simple event, choose **Add Timeline Sheet**.
 8. In the Timeline sheet, right click the Master audio track and select **Add Audio Track**.
 9. Drag an audio file onto the audio track, once it appears, you can select the Logic Tracks section above the asset and select **Add Loop Region**. Resize the loop region so that the audio loops correctly.
 10. Select the Master track. Before the Fader, right click and select **Add Send** > To Mixer > Master_SUM > Master_BGM > BGM_submaster > BGM_front > bgm_normal.
