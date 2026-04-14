@@ -12,7 +12,7 @@ Event instances can be thought of as a copy of an event that can be played and c
 ## FMOD Studio Banks
 Before you can create an event, you must create a bank. A bank is a compressed collection of events and assets. Banks are useful for resource management since they can be used to control which events and assets are loaded in memory.
 
-For example, you could split your mods audio assets into a SFX and music bank. By building separate banks, you could quickly preload critical sound effects from the SFX bank that need to play almost immediately into memory, while waiting for the larger music bank to load.
+For example, you could split your mods audio assets into a SFX and music bank. This could allow you to quickly preload critical sound effects from the SFX bank into memory and play them almost immediately, while waiting for the larger music bank to finish loading.
 
 ## Creating a bank
 1. In the Spel2-FMOD-Template is a folder called spelunky2-mods. This is a blank FMOD Studio project that only contains the required Group and Return buses to create a new event. This allows you to route your events audio into the appropriate buses in Spelunky 2's mixer.
