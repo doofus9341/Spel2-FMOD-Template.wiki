@@ -15,8 +15,9 @@ end)
 Note that you may want a `nil` check before setting `game_manager.music.main_backgroundtrack.playing`, since it will be nil if no music is currently playing.
 
 This method will COMPLETELY mute all music and ambience. This includes normal music, dark level music, front and back layer ambience, ghost ambience,
-shop music, and anger music. Additionally, you can't use `VANILLA_SOUND_CALLBACK_TYPE.STOPPED` to automatically stop music, since setting `game_manager.music.main_backgroundtrack.playing` to `false` stops the music.
+shop music, and anger music. Additionally, you can't rely on `VANILLA_SOUND_CALLBACK_TYPE.STOPPED` to automatically stop your custom music, since setting `game_manager.music.main_backgroundtrack.playing` to `false` the `BGM_master` vanilla sound will not exist.
 
+<br/>
 
 ## Abusing event polyphony and voice stealing to mute vanilla music
 FMOD allows sound designers to specify a limit on the maximum number of instances of an event that can play at any given time. Spelunky 2's BGM_master event has voice stealing on. This means that once the number of instances playing exceeds the max instances property defined in FMOD Studio, older event instances will be forced to go virtual (i.e. mute and stop mixing) once a new instance is started.
@@ -50,5 +51,13 @@ inst = nil
 
 The same event instance can simply be started again to mute any older instances. One benefit of muting vanilla music this way is that once the new event instance is stopped, the older instance will not start playing from the beginning and instead unmute.
 
+<br/>
+
 ## Muting with parameters
+This method is slightly more difficult than the other two, and relies on setting specific parameters of the `BGM_master` event to values outside of the range where music will play every frame.
+
+Specifically:
+- `VANILLA_SOUND_PARAM.CURRENT_THEME`
+- `VANILLA_SOUND_PARAM.CURRENT_SHOP_TYPE`
+
 TODO.
