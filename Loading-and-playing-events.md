@@ -1,6 +1,6 @@
 This page assumes that you have already done the following:
-- Created an event in FMOD studio.
-- Built the bank file.
+- [[Created an event in FMOD studio|Creating-events#creating-a-simple-event]]
+- [[Built the bank file|Creating-events#building-the-bank]]
 - Gotten the GUID of the event that you wish to play; or optionally, exported your FMOD Studio projects `GUIDs.txt`.
 - Copied the bank file into your mod/scripts folder.
 
