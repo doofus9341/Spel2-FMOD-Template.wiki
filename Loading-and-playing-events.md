@@ -128,7 +128,7 @@ This leaves us with two options to load our events:
 - Exporting and parsing the `GUIDs.txt` exported by FMOD Studio to create a mapping of event/snapshot paths to GUIDs.
     - `FMODguidMap` is a workaround for resolving FMOD Events and Snapshots without having to work directly with GUIDs.
 
-Getting the event directly using the events GUID is relatively simple. Where `guid_string` is the string representation of a GUID string 32 digits long, separated by hyphens, and enclosed in braces; for example `"{00000000-0000-0000-0000-000000000000}"`.
+Getting the event directly using the events GUID is relatively simple. Where `guid_string` is the string representation of a GUID that is 32 digits long, separated by hyphens, and enclosed in braces; for example `"{00000000-0000-0000-0000-000000000000}"`.
 
 ```lua
 optional<CustomEventDescription> get_event_by_id(string guid_string)
