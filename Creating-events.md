@@ -10,19 +10,21 @@ Event descriptions are analogous to a blueprint for an event since they contain 
 
 Event instances can be thought of as a copy of an event that can be played and controlled concurrently alongside copies of that event.
 
-## Creating a simple event
+## Creating a bank
 1. In the Spel2-FMOD-Template is a folder called spelunky2-mods. This is a blank FMOD Studio project that only contains the required Group and Return buses to create a new event. This allows you to route your events audio into the appropriate buses in Spelunky 2's mixer.
 2. Open **spelunky2-mods.fspro** in FMOD Studio.
 3. In FMOD Studio, select File > Save As. In the save dialogue, give the project a new name such as the name of your mod. The project will now be saved into a new folder with the name you chose, as _[name]_.fspro.
 4. In the **Banks** tab of the event editor, right click and create a new bank. Name it something such as _MyMod_ or _MyMod_Music_. This is important since it is where you will assign the events that you will create next.
-5. Go back to the **Events** tab of the event editor. Right click, select **New event** and give it a name.
-6. The event you created is currently `#unassigned` and will not be built with your Bank. To assign it to a Bank, right click the event, select **Assign to Bank** and browse to the Bank you created earlier.
-7. Now that the event has been assigned to a bank, you can create the event. Select the event you created, and in the events tab click to add a sheet. For this simple event, choose **Add Timeline Sheet**.
-8. In the Timeline sheet, right click the Master audio track and select **Add Audio Track**.
-9. Drag an audio file onto the audio track, once it appears, you can select the Logic Tracks section above the asset and select **Add Loop Region**. Resize the loop region so that the audio loops correctly.
-10. Select the Master track. Before the Fader, right click and select **Add Send** > To Mixer > Master_SUM > Master_BGM > BGM_submaster > BGM_front > bgm_normal.
-11. Next to the Send, turn the volume on the Fader all the way down until it displays -∞ dB. This stops the event from outputting audio to the Master Bus, or Group Bus it resides in which prevents duplicate audio signals. Sends like their name suggests send a duplicate audio signal from their point in the signal chain of a track to a return track, or in this case a return bus.
-12. Turn up the volume on the Send you created on the Master track to something reasonable such as -5.00 dB.
+
+## Creating a simple event
+1. Go back to the **Events** tab of the event editor. Right click, select **New event** and give it a name.
+2. The event you created is currently `#unassigned` and will not be built with your Bank. To assign it to a Bank, right click the event, select **Assign to Bank** and browse to the Bank you created earlier.
+3. Now that the event has been assigned to a bank, you can create the event. Select the event you created, and in the events tab click to add a sheet. For this simple event, choose **Add Timeline Sheet**.
+4. In the Timeline sheet, right click the Master audio track and select **Add Audio Track**.
+5. Drag an audio file onto the audio track, once it appears, you can select the Logic Tracks section above the asset and select **Add Loop Region**. Resize the loop region so that the audio loops correctly.
+6. Select the Master track. Before the Fader, right click and select **Add Send** > To Mixer > Master_SUM > Master_BGM > BGM_submaster > BGM_front > bgm_normal.
+7. Next to the Send, turn the volume on the Fader all the way down until it displays -∞ dB. This stops the event from outputting audio to the Master Bus, or Group Bus it resides in which prevents duplicate audio signals. Sends like their name suggests send a duplicate audio signal from their point in the signal chain of a track to a return track, or in this case a return bus.
+8. Turn up the volume on the Send you created on the Master track to something reasonable such as -5.00 dB.
 
 ## Building the Bank
 1. You're not done quite yet, you need to build the Bank in order for FMOD to be able to use it. Make sure to save the project first.
