@@ -34,5 +34,5 @@ For example, you could split your mods audio assets into a SFX and music bank. T
 1. You're not done quite yet, you need to build the Bank in order for FMOD to be able to use it. Make sure to save the project first.
 2. Select File > Build.
 3. You will need to get the GUID of your event which is necessary to play it in-game. There are two methods to get the GUID of your event.
-* Right click the event, select **Copy GUID**
-* Select File > Export GUIDs... which will export all of the GUIDs of events in your project into a text file.
+    - Right click the event. Select **Copy GUID**
+    - Select File > Export GUIDs... which will export all of the GUIDs of events in your project into a text file.
