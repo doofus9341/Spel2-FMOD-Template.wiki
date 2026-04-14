@@ -1,4 +1,4 @@
-When adding custom music to an area, you will likely want to mute any vanilla music that might be playing. This list is by no means exhaustive, but does include a few different approaches to mute vanilla music with its own benefits and drawbacks.
+When adding custom music to an area, you will likely want to mute any vanilla music that might be playing. This list is by no means exhaustive, but does include a few different approaches to mute vanilla music, each with their own benefits and drawbacks.
 
 ## Stopping the main_backgroundtrack to mute vanilla music
 The easiest method to mute vanilla music is to stop the `main_backgroundtrack` from playing with `game_manager.music.main_backgroundtrack.playing` = `false`.
