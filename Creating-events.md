@@ -1,7 +1,6 @@
 Every sound or piece of music in Spelunky 2 is an event. Events are instanceable units of sound content that you can trigger, control, and stop using game code.
 
 ## FMOD Studio Events Crash Course
-
 An event can be simple sound or music that plays once, and does not loop. Events can also contain looping audio, complex behavior such as dynamic music, or audio that changes depending on the event instances parameter values.
 
 FMOD Studio has two key concepts relating to events: event descriptions, and event instances.
@@ -9,6 +8,11 @@ FMOD Studio has two key concepts relating to events: event descriptions, and eve
 Event descriptions are analogous to a blueprint for an event since they contain the events metadata. Event descriptions are used to create instances of the event, control the whether the events audio sample data is loaded into memory, or query information about the events parameters.
 
 Event instances can be thought of as a copy of an event that can be played and controlled concurrently alongside copies of that event.
+
+## FMOD Studio Banks
+Before you can create an event, you must create a bank. A bank is a compressed collection of events and assets. Banks are useful for resource management since they can be used to control which events and assets are loaded in memory.
+
+For example, you could split your mods audio assets into a sound effects and music bank. By building separate banks, you could quickly preload critical sound effects that need to play almost immediately into memory while waiting for the larger bank containing music to load.
 
 ## Creating a bank
 1. In the Spel2-FMOD-Template is a folder called spelunky2-mods. This is a blank FMOD Studio project that only contains the required Group and Return buses to create a new event. This allows you to route your events audio into the appropriate buses in Spelunky 2's mixer.
