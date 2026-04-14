@@ -239,4 +239,4 @@ event_instance:stop(FMOD_STOP_MODE.ALLOW_FADE_OUT)
 
 ### NOTES
 - If your event loops or does not stop within a finite time span, you will need to explicitly `stop()` the event instance even if you called `release()` after starting it. This is because FMOD will not free up resources while the event is still playing.
-- Nearly all of the FMOD Studio usertypes including banks, event descriptions, and event instances have a function called `is_valid()` which returns a bool. `is_valid()` is used to check whether the objects associated FMOD handle is still valid and ensure you aren't interacting with an object whose resources have been freed.
+- Nearly all of the FMOD Studio usertypes including banks, event descriptions, and event instances have a function called `is_valid()` which returns a bool. `is_valid()` is used to check whether the objects associated FMOD handle is still valid, ensuring you aren't interacting with an object that has been released, or unloaded.
