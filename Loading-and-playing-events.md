@@ -124,7 +124,7 @@ Now that your bank file is loaded, FMOD will be able to load the metadata for yo
 Usually, FMOD Studio would allow you to look up an event by a string path instead of having to provide your events **Global Unique Identifier** (**GUID**). However looking up events by their string path requires building an updated strings bank containing the names of the new events. This is currently not possible, since we do not have access to the official Spelunky 2 FMOD Studio Project.
 
 This leaves us with two options to load our events:
-- Directly using the **GUID** via `get_event_by_id()`.
+- Directly getting our event using its **GUID** using `get_event_by_id()`.
 - Exporting and parsing the `GUIDs.txt` exported by FMOD Studio to create a mapping of event path strings to event **GUIDs**.
     - This is what `FMODguidMap` was created to do.
 
