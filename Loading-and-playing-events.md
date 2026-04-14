@@ -160,7 +160,7 @@ fmod_guid_map = create_fmod_guid_map("banks/GUIDs.txt")
 
 <br/>
 
-Once the FMOD GUID map has been created, you can look up any Events or Snapshots using the string path of the event using `get_event()`.
+Once the `FMODguidMap` has been created, you can look up any Events or Snapshots using the string path of the event using `get_event()`.
 
 ```lua
 optional<CustomEventDescription> get_event(string path)
@@ -178,7 +178,7 @@ other_event_description = fmod_guid_map:get_event("event:/Music/Another_Event")
 <br/>
 
 ## Playing the event
-Now that you have an event description, you will be able to create instances of your event using `create_instance()`. You can create multiple instances of an event from the event description. Each event instance is an independent copy of your event separate from other instances of the event. These instances can have different local parameter values and be started or stopped independently of the other instances.
+Now that you have a `CustomEventDescription`, you will be able to create instances of your event using `create_instance()`. You can create multiple instances of an event from the event description. Each event instance is an independent copy of your event separate from other instances of the event. These instances can have different local parameter values and be started or stopped independently of the other instances.
 
 ```lua
 <CustomEventInstance> create_instance()
@@ -192,10 +192,50 @@ Examples of `create_instance()`:
 event_instance = event_description:create_instance()
 ```
 
-```
+<br/>
+
+Now that you have a `CustomEventInstance`, you can control your event. By default, you event will not play until you explicitly call `start()` to start the event.
+
+```lua
 event_instance:start()
+```
 
+Unless you plan to manually start and stop the event, or play the event multiple times; it is best practice to call `release()` on the event instance. This lets FMOD know that once the event stops playing, it can clean up the system resources associated with the event. Once the event has been released and stopped playing, the events FMOD handle will no longer be valid. This means interacting with that instance of the event will fail with `ERR_INVALID_HANDLE`.
+
+```lua
 event_instance:release()
+```
 
+To stop the event, you can call `stop()` with no argument.
+
+```lua
 event_instance:stop()
 ```
+
+<br/>
+
+The stop command has an optional argument that allows you to control the stop mode for the event instance:
+
+```lua
+bool stop(FMODStudio::StopMode mode)
+```
+
+<br/>
+
+`FMOD_STOP_MODE` is an enum with the following enumerators
+
+| MODE | Description |
+| --- | --- |
+| ALLOW_FADE_OUT | Allow the events AHDSR modulators to complete their release, and DSP effect tails to play out. |
+| IMMEDIATE | Stops the event instance immediately. |
+
+Internally, calling stop with no arguments is equivalent to `stop(FMOD_STOP_MODE.IMMEDIATE)` which will immediately stop the event.
+
+Example of a stop command with an argument:
+
+```lua
+event_instance:stop(FMOD_STOP_MODE.ALLOW_FADE_OUT)
+```
+
+### NOTES
+- If your event loops or does not stop within a finite time span, you will need to explicitly `stop()` the event instance even if you called `release()` after starting it. This is because FMOD will not free up resources while the event is still playing.
