@@ -118,8 +118,8 @@ enum_get_name(FMOD_LOADING_STATE, bank:get_sample_loading_state())
 
 <br/>
 
-## Playing the event
-Now that your bank file is loaded, FMOD will be able to load the metadata for your events meaning that event descriptions can be found with `get_event_by_id()` or using `create_fmod_guid_map()` and calling `FMODguidMap:get_event()`.
+## Loading the event description
+Now that your bank file is loaded, FMOD will be able to load the metadata for your events, meaning that event descriptions can be found with `get_event_by_id()` or using `create_fmod_guid_map()` and calling `FMODguidMap:get_event()`.
 
 Usually, FMOD Studio would allow you to look up an event by a string path instead of having to provide your events **Global Unique Identifier** (**GUID**). However looking up events by their string path requires building an updated strings bank containing the names of the new events. This is currently not possible, since we do not have access to the official Spelunky 2 FMOD Studio Project.
 
@@ -128,10 +128,14 @@ This leaves us with two options to load our events:
 - Exporting and parsing the `GUIDs.txt` exported by FMOD Studio to create a mapping of event path strings to event **GUIDs**.
     - This is what `FMODguidMap` was created to do.
 
-TODO
-```
-event_description = get_event_by_id("{000000000-0000-0000-0000-000000000000}")
+Getting the event directly using the events GUID is relatively simple. Example of `get_event_by_id()`:
 
+```lua
+event_description = get_event_by_id("{000000000-0000-0000-0000-000000000000}")
+```
+
+## Playing your event
+```
 event_instance = event_description:create_instance()
 
 event_instance:start()
