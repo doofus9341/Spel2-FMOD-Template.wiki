@@ -19,7 +19,7 @@ shop music, and anger music. Additionally, you can't use `VANILLA_SOUND_CALLBACK
 
 
 ## Abusing event polyphony and voice stealing to mute vanilla music
-FMOD allows sound designers to specify a limit on the maximum number of instances of an event that can play at any given time. Spelunky 2's BGM_master event has voice stealing on. This means that once the number of instances playing exceeds the max instances property defined in FMOD Studio, older event instances will be forced to go virtual (i.e. mute and stops mixing) once a new instance is started.
+FMOD allows sound designers to specify a limit on the maximum number of instances of an event that can play at any given time. Spelunky 2's BGM_master event has voice stealing on. This means that once the number of instances playing exceeds the max instances property defined in FMOD Studio, older event instances will be forced to go virtual (i.e. mute and stop mixing) once a new instance is started.
 
 ```lua
 -- Get the event description for event:/BGM/BGM_master using its FMOD GUID
