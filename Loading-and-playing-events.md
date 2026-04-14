@@ -145,7 +145,7 @@ event_description = get_event_by_id("{000000000-0000-0000-0000-000000000000}")
 <br/>
 <br/>
 
-Using `FMODguidMap` requires a bit more setup initially, but once created allows you to lookup events without having to work with GUIDs again. It takes a relative file path string to the exported `GUIDs.txt`.
+Using `FMODguidMap` requires a bit more setup initially, but once created allows you to lookup events without having to work with GUIDs. It takes a relative file path string to the `GUIDs.txt` exported by FMOD Studio.
 
 ```lua
 optional<FMODguidMap> create_fmod_guid_map(string path)
