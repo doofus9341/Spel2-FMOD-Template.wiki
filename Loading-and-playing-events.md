@@ -48,12 +48,12 @@ bank = load_bank("banks/Desktop/my_bank.bank", FMOD_LOAD_BANK_FLAGS.NONBLOCKING)
 
 <br/>
 
-## Loading sample data
+## Preloading sample data
 This assumes two things:
 - You are not using streamed assets. If your event uses streamed assets, loading the sample data like this is not necessary.
 - You wish to load all sample data contained in the bank at once.
-    - `CustomEventDescription:load_sample_data()` allows you to load only the sample data for the specified event instead of all event sample data in the bank.
-    - `CustomEventDescription:create_instance()` will automatically load the sample data into memory from disk if it isn't loaded, however there may be a noticeable delay using this method.
+    - `CustomEventDescription:load_sample_data()` allows you to load only the sample data for the specified event instead of all event sample data in the bank. Ideally, you would do this way before starting an instance of your event.
+    - `CustomEventDescription:create_instance()` will automatically load the sample data into memory from disk if it isn't loaded. The drawback of doing this is that there will likely be a noticeable delay between starting your event, and the event instance starting playback.
 
 Before loading the sample data, check whether the bank has finished loading using `get_loading_state()`.
 
