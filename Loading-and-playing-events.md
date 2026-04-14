@@ -125,8 +125,8 @@ Usually, FMOD Studio would allow you to look up an event by a string path instea
 
 This leaves us with two options to load our events:
 - Directly getting our event using its GUID using `get_event_by_id()`.
-- Exporting and parsing the `GUIDs.txt` exported by FMOD Studio to create a mapping of event path strings to event GUIDs.
-    - This is what `FMODguidMap` was created to do.
+- Exporting and parsing the `GUIDs.txt` exported by FMOD Studio to create a mapping of event/snapshot paths to GUIDs.
+    - `FMODguidMap` is a workaround for resolving FMOD Events and Snapshots without having to work directly with GUIDs.
 
 Getting the event directly using the events GUID is relatively simple. Where `guid_string` is the string representation of a GUID string 32 digits long, separated by hyphens, and enclosed in braces; for example `"{00000000-0000-0000-0000-000000000000}"`.
 
@@ -141,12 +141,48 @@ Example of `get_event_by_id()`:
 event_description = get_event_by_id("{000000000-0000-0000-0000-000000000000}")
 ```
 
-Using `FMODguidMap` requires a bit more setup initially, but once created allows you to lookup events without having to work with GUIDs.
+<br/>
+
+Using `FMODguidMap` requires a bit more setup initially, but once created allows you to lookup events without having to work with GUIDs again. It takes a relative file path string to the exported `GUIDs.txt`.
+
+```lua
+optional<FMODguidMap> create_fmod_guid_map(string path)
+```
+
+<br/>
+
+Example of `create_fmod_guid_map()`:
+```lua
+fmod_guid_map = create_fmod_guid_map("banks/GUIDs.txt")
+```
+
+<br/>
+
+Once the FMOD GUID map has been created, you can look up any Events or Snapshots using the string path of the event using `get_event()`.
+
+```lua
+optional<CustomEventDescription> get_event(string path)
+```
+
+<br/>
+
+Examples of `get_event()`:
+```lua
+event_description = fmod_guid_map:get_event("event:/An_Event")
+
+other_event_description = fmod_guid_map:get_event("event:/Music/Another_Event")
+```
+
+<br/>
 
 ## Playing the event
-```
-event_instance = event_description:create_instance()
+Now that you have an event description, you will be able to create instances of your event. You can create multiple instances of an event from the event description.
 
+```lua
+event_instance = event_description:create_instance()
+```
+
+```
 event_instance:start()
 
 event_instance:release()
