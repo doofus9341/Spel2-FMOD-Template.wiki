@@ -15,7 +15,7 @@ Before you can create an event, you must create a bank. A bank is a compressed c
 For example, you could split your mods audio assets into a SFX and music bank. This could allow you to quickly preload critical sound effects from the SFX bank into memory and play them almost immediately, while waiting for the larger music bank to finish loading.
 
 ## Creating a bank
-1. In the Spel2-FMOD-Template is a folder called spelunky2-mods. This is a blank FMOD Studio project that only contains the required Group and Return buses to create a new event. This allows you to route your events audio into the appropriate buses in Spelunky 2's mixer.
+1. In the Spel2-FMOD-Template is a folder called spelunky2-mods. This is a blank FMOD Studio project that only contains the required Group and Return buses necessary to create a new event. This allows you to route your events audio into the appropriate buses in Spelunky 2's mixer.
 2. Open **spelunky2-mods.fspro** in FMOD Studio.
 3. In FMOD Studio, select File > Save As. In the save dialogue, give the project a new name such as the name of your mod. The project will now be saved into a new folder with the name you chose, as _[name]_.fspro.
 4. In the **Banks** tab of the event editor, right click and create a new bank. Name it something such as _MyMod_ or _MyMod_Music_. This is important since it is where you will assign the events that you will create next.
