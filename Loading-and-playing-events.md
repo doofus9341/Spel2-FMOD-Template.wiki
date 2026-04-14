@@ -42,7 +42,7 @@ bank = load_bank("banks/Desktop/my_bank.bank", FMOD_LOAD_BANK_FLAGS.NONBLOCKING)
 
 - Unsure whether you should use NORMAL or NONBLOCKING to load the bank?
     - NORMAL blocks the thread until the bank finishes loading. You can think of this as telling the game to drop everything its doing until the bank file finishes loading.
-    - NONBLOCKING loads the bank file asynchronously which does not block the thread. This has a minimal impact on performance, but won't be as fast as NORMAL.
+    - NONBLOCKING loads the bank file asynchronously which does not block the thread. This won't be as fast as NORMAL, but has a minimal impact on performance meaning it could run in the background potentially while loading other parts of your mod or during normal gameplay.
 
 - You can view the `FMOD_LOAD_BANK_FLAGS` enum table in lua using ``prinspect(FMOD_LOAD_BANK_FLAGS)``
 
