@@ -200,7 +200,7 @@ Now that you have a `CustomEventInstance`, you can control your event. By defaul
 event_instance:start()
 ```
 
-Unless you plan to manually start and stop the event, or play the event multiple times; it is best practice to call `release()` on the event instance. This lets FMOD know that once the event stops playing, it can clean up the system resources associated with the event. Once the event has been released and stopped playing, the events FMOD handle will no longer be valid. This means interacting with an instance of the vent that was released will fail with `ERR_INVALID_HANDLE`.
+Unless you plan to manually start and stop the event, or play the event multiple times; it is best practice to call `release()` on the event instance. This lets FMOD know that once the event stops playing, it can clean up the system resources associated with the event. Once the event has been released and stops playing, the events FMOD handle will no longer be valid. Attempting to interact with the event instance after it has been released will fail with `ERR_INVALID_HANDLE`.
 
 ```lua
 event_instance:release()
@@ -239,3 +239,4 @@ event_instance:stop(FMOD_STOP_MODE.ALLOW_FADE_OUT)
 
 ### NOTES
 - If your event loops or does not stop within a finite time span, you will need to explicitly `stop()` the event instance even if you called `release()` after starting it. This is because FMOD will not free up resources while the event is still playing.
+- Nearly all of the FMOD Studio usertypes including banks, event descriptions, and event instances have a function called `is_valid()` which returns a bool. `is_valid()` is used to check whether the objects associated FMOD handle is still valid and ensure you aren't interacting with an object whose resources have been freed.
