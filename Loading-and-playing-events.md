@@ -142,6 +142,8 @@ event_description = get_event_by_id("{000000000-0000-0000-0000-000000000000}")
 ```
 
 <br/>
+<br/>
+<br/>
 
 Using `FMODguidMap` requires a bit more setup initially, but once created allows you to lookup events without having to work with GUIDs again. It takes a relative file path string to the exported `GUIDs.txt`.
 
@@ -176,7 +178,15 @@ other_event_description = fmod_guid_map:get_event("event:/Music/Another_Event")
 <br/>
 
 ## Playing the event
-Now that you have an event description, you will be able to create instances of your event. You can create multiple instances of an event from the event description.
+Now that you have an event description, you will be able to create instances of your event using `create_instance()`. You can create multiple instances of an event from the event description. Each event instance is an independent copy of your event separate from other instances of the event. These instances can have different local parameter values and be started or stopped independently of the other instances.
+
+```lua
+<CustomEventInstance> create_instance()
+```
+
+<br/>
+
+Examples of `create_instance()`:
 
 ```lua
 event_instance = event_description:create_instance()
