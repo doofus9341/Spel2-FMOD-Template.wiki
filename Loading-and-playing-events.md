@@ -200,7 +200,7 @@ Now that you have a `CustomEventInstance`, you can control your event. By defaul
 event_instance:start()
 ```
 
-Unless you plan to manually start and stop the event, or play the event multiple times; it is best practice to call `release()` on the event instance. This lets FMOD know that once the event stops playing, it can clean up the system resources associated with the event. Once the event has been released and stopped playing, the events FMOD handle will no longer be valid. This means interacting with that instance of the event will fail with `ERR_INVALID_HANDLE`.
+Unless you plan to manually start and stop the event, or play the event multiple times; it is best practice to call `release()` on the event instance. This lets FMOD know that once the event stops playing, it can clean up the system resources associated with the event. Once the event has been released and stopped playing, the events FMOD handle will no longer be valid. This means interacting with an instance of the vent that was released will fail with `ERR_INVALID_HANDLE`.
 
 ```lua
 event_instance:release()
