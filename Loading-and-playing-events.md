@@ -106,7 +106,7 @@ Just like the metadata loading state, you can check the loading state of sample 
 optional<FMODStudio::LoadingState> bank:get_sample_loading_state()
 ```
 
-Preloading the banks sample data like this ensures that there is minimal delay between playing your event, and the event starting.
+Preloading the banks sample data like this ensures that there is minimal delay between playing your event, and the event starting playback.
 
 ### NOTES
 - If you want to display the loading state of a banks metadata or sample data, you can use `enum_get_name` which returns a string.
