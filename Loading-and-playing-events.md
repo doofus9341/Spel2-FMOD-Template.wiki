@@ -109,7 +109,7 @@ optional<FMODStudio::LoadingState> bank:get_sample_loading_state()
 Preloading the banks sample data like this ensures that there is minimal delay between playing your event, and the event starting playback.
 
 ### NOTES
-- If you want to display the loading state of a banks metadata or sample data, you can use `enum_get_name` which returns a string.
+- If you want to display the loading state of a bank's metadata or sample data, you can use `enum_get_name` which returns a string.
 ```lua
 enum_get_name(FMOD_LOADING_STATE, bank:get_loading_state())
 
@@ -119,16 +119,16 @@ enum_get_name(FMOD_LOADING_STATE, bank:get_sample_loading_state())
 <br/>
 
 ## Loading the event description
-Now that your bank file is loaded, FMOD will be able to load the metadata for your events, meaning that event descriptions can be found with `get_event_by_id()` or using `create_fmod_guid_map()` and calling `FMODguidMap:get_event()`.
+Now that your bank file is loaded, FMOD will be able to load the metadata for your events. Event descriptions can be found with `get_event_by_id()` or using `create_fmod_guid_map()` and calling `FMODguidMap:get_event()`.
 
-Usually, FMOD Studio would allow you to look up an event by a string path instead of having to provide your events **Global Unique Identifier** (**GUID**). However looking up events by their string path requires building an updated strings bank containing the names of the new events. This is currently not possible, since we do not have access to the official Spelunky 2 FMOD Studio Project.
+Usually, FMOD Studio would allow you to look up an event by a string path instead of having to provide your event's **Global Unique Identifier** (**GUID**). However looking up events by their string path requires building an updated strings bank containing the names of the new events. This is currently not possible, since we do not have access to the official Spelunky 2 FMOD Studio Project.
 
 This leaves us with two options to load our events:
 - Directly getting our event using its GUID using `get_event_by_id()`.
 - Exporting and parsing the `GUIDs.txt` exported by FMOD Studio to create a mapping of event/snapshot paths to GUIDs.
     - `FMODguidMap` is a workaround for resolving FMOD Events and Snapshots without having to work directly with GUIDs.
 
-Getting the event directly using the events GUID is relatively simple. Where `guid_string` is the string representation of a GUID that is 32 digits long, separated by hyphens, and enclosed in braces; for example `"{00000000-0000-0000-0000-000000000000}"`.
+Getting the event directly using the event's GUID is relatively simple. `guid_string` is the string representation of a GUID that is 32 digits long, separated by hyphens, and enclosed in braces; for example `"{00000000-0000-0000-0000-000000000000}"`.
 
 ```lua
 optional<CustomEventDescription> get_event_by_id(string guid_string)
@@ -145,7 +145,7 @@ event_description = get_event_by_id("{000000000-0000-0000-0000-000000000000}")
 <br/>
 <br/>
 
-Using `FMODguidMap` requires a bit more setup initially, but once created allows you to lookup events without having to work with GUIDs. It takes a relative file path string to the `GUIDs.txt` exported by FMOD Studio.
+Using `FMODguidMap` requires a bit more setup initially, but once the map is created it allows you to lookup events without having to work with GUIDs. It takes a relative file path string to the `GUIDs.txt` exported by FMOD Studio.
 
 ```lua
 optional<FMODguidMap> create_fmod_guid_map(string path)
@@ -200,7 +200,7 @@ Now that you have a `CustomEventInstance`, you can control your event. By defaul
 event_instance:start()
 ```
 
-Unless you plan to manually start and stop the event, or play the event multiple times; it is best practice to call `release()` on the event instance. This lets FMOD know that once the event stops playing, it can clean up the system resources associated with the event. Once the event has been released and stops playing, the events FMOD handle will no longer be valid. Attempting to interact with the event instance after it has been released will fail with `ERR_INVALID_HANDLE`.
+Unless you plan to either manually start and stop the event or play the event multiple times, it is best practice to call `release()` on the event instance. This lets FMOD know that once the event stops playing, it can clean up the system resources associated with the event. Once the event has been released and stops playing, the event's FMOD handle will no longer be valid. Attempting to interact with the event instance after it has been released will fail with `ERR_INVALID_HANDLE`.
 
 ```lua
 event_instance:release()
@@ -239,4 +239,4 @@ event_instance:stop(FMOD_STOP_MODE.ALLOW_FADE_OUT)
 
 ### NOTES
 - If your event loops or does not stop within a finite time span, you will need to explicitly `stop()` the event instance even if you called `release()` after starting it. This is because FMOD will not free up resources while the event is still playing.
-- Nearly all of the FMOD Studio usertypes including banks, event descriptions, and event instances have a function called `is_valid()` which returns a bool. `is_valid()` is used to check whether the objects associated FMOD handle is still valid, ensuring you aren't interacting with an object that has been released, or unloaded.
+- Nearly all of the FMOD Studio usertypes including banks, event descriptions, and event instances have a function called `is_valid()` which returns a bool. `is_valid()` is used to check whether the object's associated FMOD handle is still valid, ensuring you aren't interacting with an object that has been released or unloaded.
