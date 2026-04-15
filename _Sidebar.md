@@ -1,5 +1,5 @@
 - [[Home|Home]]
 - [[Setting up FMOD Studio|Setting-up-FMOD-Studio]]
-- [[Creating an event|Creating-events]]
+- [[Creating events|Creating-events]]
 - [[Loading and playing events|Loading-and-playing-events]]
 - [[Muting vanilla music|Muting-vanilla-music]]
