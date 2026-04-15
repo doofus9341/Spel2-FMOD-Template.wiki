@@ -14,8 +14,7 @@ end)
 
 Note that you may want a `nil` check before setting `game_manager.music.main_backgroundtrack.playing`, since it will be nil if no music is currently playing.
 
-This method will COMPLETELY mute all music and ambience. This includes normal music, dark level music, front and back layer ambience, ghost ambience,
-shop music, and anger music. Additionally, you can't rely on `VANILLA_SOUND_CALLBACK_TYPE.STOPPED` to automatically stop your custom music, since setting `game_manager.music.main_backgroundtrack.playing` to `false` the `BGM_master` vanilla sound will not exist.
+This method will COMPLETELY mute all music and ambience. This includes normal music, dark level music, front and back layer ambience, ghost ambience, shop music, and anger music. Additionally, you can't rely on `VANILLA_SOUND_CALLBACK_TYPE.STOPPED` to automatically stop your custom music, since setting `game_manager.music.main_backgroundtrack.playing` to `false` the `BGM_master` vanilla sound will not exist.
 
 <br/>
 
