@@ -5,7 +5,6 @@ Event parameters are variables that allow you to control your FMOD Studio Projec
 You can control the parameters of a `CustomEventInstance` using variations of `set_parameter_by_name` or `set_parameter_by_id`
 
 Example of `set_parameter_by_name()`
-event_instance:set_parameter_by_name()
 
 | Parameter | Type | Description | Example |
 | --- | --- | --- | --- |
