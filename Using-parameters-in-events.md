@@ -12,6 +12,9 @@ Example of `set_parameter_by_name()`
 | value | float | The value to set. | `1.0` |
 | ignoreseekspeed | bool | Optional. Whether to ignore the parameter's seek speed and set the value immediately | `true` |
 
+
+Internally, calling variants of `set_parameter_by_name()` or `set_parameter_by_id()` without an `ignoreseekspeed` argument is equivalent to calling them with an `ignoreseekspeed` argument of `false`.
+
 ### Parameter Labels
 
 TODO.
