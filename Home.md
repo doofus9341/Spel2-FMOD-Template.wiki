@@ -11,4 +11,4 @@ While this Wiki covers some information about FMOD, it is recommended to review 
 
 FMOD Studio's documentation is available locally, and can be found in the `documentation` folder where FMOD Studio was installed. Documentation can also be accessed by opening FMOD Studio and pressing F1, or selecting `Help > User Manual`.
 
-Note: Only a limited selection of the FMOD Studio API is available in Overlunky. Check the Overlunky [API documentation](https://spelunky-fyi.github.io/overlunky/) for details.
+**Note**: Only a limited selection of the FMOD Studio API is available in Overlunky. Check the Overlunky [API documentation](https://spelunky-fyi.github.io/overlunky/) for details.
