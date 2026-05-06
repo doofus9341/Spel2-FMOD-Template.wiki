@@ -7,7 +7,7 @@ Using FMOD Studio instead of the lower level API allows you to use real-time aud
 
 ## Documentation
 
-While this Wiki covers some information about FMOD, it is recommended to review the official documentation for both [FMOD Engine](https://www.fmod.com/docs/2.02/api/studio-guide.html) and [FMOD Studio](https://www.fmod.com/docs/2.02/studio/welcome-to-fmod-studio.html).
+While this Wiki covers some information about FMOD, it is recommended to review the official documentation for both [FMOD Engine Studio API](https://www.fmod.com/docs/2.02/api/studio-guide.html) and [FMOD Studio](https://www.fmod.com/docs/2.02/studio/welcome-to-fmod-studio.html).
 
 FMOD Studio's documentation is available locally, and can be found in the `documentation` folder where FMOD Studio was installed. Documentation can also be accessed by opening FMOD Studio and pressing F1, or selecting `Help > User Manual`.
 
