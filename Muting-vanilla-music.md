@@ -59,7 +59,7 @@ Specifically:
 - `VANILLA_SOUND_PARAM.CURRENT_THEME`
 - `VANILLA_SOUND_PARAM.CURRENT_SHOP_TYPE`
 
-First we need to create a callback to catch the creation of the BGM_master. This is because the game will create and destroy instances of the BGM_master during normal play. In order to keep the music muted, we need to have access to the `PlayingSound` handle for the BGM_master that is actively playing.
+First we need to create a callback to catch the creation of the BGM_master. This is because the game will create and destroy instances of the `BGM_master` during normal play. In order to keep the music muted, we need to have access to the `PlayingSound` handle for the `BGM_master` that is actively playing.
 
 We need to be careful since the code inside of `set_vanilla_sound_callback()` runs on a separate thread. This means that modifying the global state or printing inside of the callback is unsafe and likely to cause a crash.
 
@@ -77,5 +77,54 @@ set_vanilla_sound_callback(VANILLA_SOUND.BGM_BGM_MASTER, VANILLA_SOUND_CALLBACK_
 end)
 ```
 
-Now that we have a hook in place to catch the creation of the BGM_master event, we can create another callback to set the parameters we want to change on each frame.
+Now that we have a hook in place to catch the creation of the `BGM_master` event, we can create another callback to set the parameters we want to change on each frame.
 
+```lua
+local BGM_MASTER_SILENT_CURRENT_THEME = 17
+local BGM_MASTER_SILENT_CURRENT_SHOP_TYPE = 11
+
+local bgm_master_prev_current_theme = nil
+local bgm_master_prev_current_shop_type = nil
+
+function set_mute_bgm_master_psound(mute)
+	local current_theme = bgm_master_psound:get_parameter(VANILLA_SOUND_PARAM.CURRENT_THEME)
+	local current_shop_type = bgm_master_psound:get_parameter(VANILLA_SOUND_PARAM.CURRENT_SHOP_TYPE)
+	if mute then
+		if current_theme ~= BGM_MASTER_SILENT_CURRENT_THEME then
+			bgm_master_prev_current_theme = current_theme
+			bgm_master_psound:set_parameter(VANILLA_SOUND_PARAM.CURRENT_THEME, BGM_MASTER_SILENT_CURRENT_THEME)
+		end
+		if current_shop_type ~= BGM_MASTER_SILENT_CURRENT_SHOP_TYPE then
+			bgm_master_prev_current_shop_type = current_shop_type
+			bgm_master_psound:set_parameter(
+				VANILLA_SOUND_PARAM.CURRENT_SHOP_TYPE,
+				BGM_MASTER_SILENT_CURRENT_SHOP_TYPE
+			)
+		end
+	else
+		if bgm_master_prev_current_theme and bgm_master_prev_current_theme ~= current_theme then
+			bgm_master_psound:set_parameter(VANILLA_SOUND_PARAM.CURRENT_THEME, bgm_master_prev_current_theme)
+			bgm_master_prev_current_theme = nil
+		end
+		if bgm_master_prev_current_shop_type and bgm_master_prev_current_shop_type ~= current_shop_type then
+			bgm_master_psound:set_parameter(
+				VANILLA_SOUND_PARAM.CURRENT_SHOP_TYPE,
+				bgm_master_prev_current_shop_type
+			)
+			bgm_master_prev_current_shop_type = nil
+		end
+	end
+end
+```
+
+Now that we have a function that will mute the `BGM_master`, we can create an `ON.GUIFRAME` callback to keep it muted. This is dependent on the games frame-rate, which isn't ideal but it needs to run as often as possible to stay muted since the game will unmute it as parameters change.
+
+```lua
+set_callback(function()
+	set_mute_bgm_master_psound(true)
+end, ON.GUIFRAME)
+```
+
+In order to unmute the `BGM_master`, we can stop the `ON.GUIFRAME` callback with `clear_callback()`. We can do this either using the callback ID returned from the `set_callback()` function, or by calling `clear_callback()` with no arguments from inside the `ON.GUIFRAME` callback.
+
+Finally, we can unmute the BGM master with `set_mute_bgm_master_psound(false)` which will restore the previous parameters the `BGM_master` had.
