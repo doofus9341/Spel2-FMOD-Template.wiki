@@ -59,4 +59,23 @@ Specifically:
 - `VANILLA_SOUND_PARAM.CURRENT_THEME`
 - `VANILLA_SOUND_PARAM.CURRENT_SHOP_TYPE`
 
-TODO.
+First we need to create a callback to catch the creation of the BGM_master. This is because the game will create and destroy instances of the BGM_master during normal play. In order to keep the music muted, we need to have access to the `PlayingSound` handle for the BGM_master that is actively playing.
+
+We need to be careful since the code inside of `set_vanilla_sound_callback()` runs on a separate thread. This means that modifying the global state or printing inside of the callback is unsafe and likely to cause a crash.
+
+```lua
+local bgm_master_psound
+
+function set_bgm_master_psound(psound)
+    bgm_master_psound = psound
+end
+
+set_vanilla_sound_callback(VANILLA_SOUND.BGM_BGM_MASTER, VANILLA_SOUND_CALLBACK_TYPE.CREATED, function(psound)
+	bgm_master_psound = psound
+	
+	set_bgm_master_psound(bgm_master_psound)
+end)
+```
+
+Now that we have a hook in place to catch the creation of the BGM_master event, we can create another callback to set the parameters we want to change on each frame.
+
