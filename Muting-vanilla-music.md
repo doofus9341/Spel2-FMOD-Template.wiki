@@ -129,4 +129,12 @@ end, ON.GUIFRAME)
 
 In order to unmute the `BGM_master`, we can stop the `ON.GUIFRAME` callback with `clear_callback()`. We can do this either using the callback ID returned from the `set_callback()` function, or by calling `clear_callback()` with no arguments from inside the `ON.GUIFRAME` callback.
 
+```lua
+local callback_id = set_callback(function()
+	--[...]
+end, ON.GUIFRAME)
+
+clear_callback(callback_id)
+```
+
 Finally, we can unmute the BGM master with `set_mute_bgm_master_psound(false)` which will restore the previous parameters the `BGM_master` had.
