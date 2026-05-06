@@ -121,7 +121,9 @@ Now that we have a function that will mute the `BGM_master`, we can create an `O
 
 ```lua
 set_callback(function()
-	set_mute_bgm_master_psound(true)
+	if bgm_master_psound ~= nil then
+		set_mute_bgm_master_psound(true)
+	end
 end, ON.GUIFRAME)
 ```
 
