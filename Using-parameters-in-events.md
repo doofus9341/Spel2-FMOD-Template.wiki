@@ -17,7 +17,29 @@ Internally, calling variants of `set_parameter_by_name()` or `set_parameter_by_i
 
 ### Parameter Labels
 
-TODO.
+Labeled parameters are a type of parameter that use strings or labels instead of float values. This allows you to define a list of strings in the FMOD Studio project that map to different values.
+
+As an example, consider an event containing different vocal reactions for multiple NPCs that is controlled using a parameter named `type_id`.
+
+| Parameter Value | Sound Name |
+| --- | --- |
+| 1.0 | NPC_1_negative |
+| 2.0 | NPC_1_neutral |
+| 3.0 | NPC_1_positive |
+| ... | ... |
+| 11.0 | NPC_4_neutral |
+| 12.0 | NPC_4_positive |
+
+Instead of having to keep track of which value maps to which reaction, you could use labeled parameters.
+
+| Parameter Label | Sound Name |
+| --- | --- |
+| "Npc_1_neg" | NPC_1_negative |
+| "Npc_1_neu" | NPC_1_neutral |
+| "Npc_1_pos" | NPC_1_positive |
+| ... | ... |
+| "Npc_4_neu" | NPC_4_neutral |
+| "Npc_4_pos" | NPC_4_positive |
 
 ## Parameter IDs
 
