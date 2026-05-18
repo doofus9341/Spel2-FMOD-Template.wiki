@@ -49,8 +49,6 @@ Instead of having to keep track of which value maps to which reaction, you could
 | "Npc_4_neu" | NPC_4_neutral |
 | "Npc_4_pos" | NPC_4_positive |
 
-<br/>
-
 The labeled parameters of a `CustomEventInstance` can be be controlled using either variation of `set_parameter_by_name_with_label()` and `set_parameter_by_id_with_label()`.
 
 Example of `set_parameter_by_name_with_label()`
@@ -72,7 +70,47 @@ NPC_Vocal_Event_Instance:start()
 
 ## Parameter IDs
 
-Parameter Identifiers or IDs are 
+Parameter Identifiers or IDs are another method used to access the parameters of an event. The key difference is that parameter identifiers are used in place of a parameter name string to set or get the parameter. This is useful for parameters you need to update the value of at a high frequency.
+
+When you set a parameter by name, FMOD Studio must do an internal name-to-ID lookup to convert the parameter name into an ID. Using a parameter ID may be preferable for performance since using parameter IDs skips the internal name-to-id conversion step.
+
+There are two primary methods for getting an FMOD Parameter ID.
+
+Using `get_parameter_description_by_name()` or `get_parameter_description_by_index()` which both return a `ParameterDescription` that contains the `ParameterId`.
+
+```lua
+optional<ParameterDescription> get_parameter_description_by_name(string name)
+
+optional<ParameterDescription> get_parameter_description_by_index(int index)
+```
+
+Using `get_parameter_id_by_name()` which internally gets the event parameter's `ParameterDescription`, but only returns the `ParameterId`.
+
+```lua
+optional<ParameterDescription> get_parameter_id_by_name(string name)
+```
+
+Full example of `set_parameter_by_id()`
+
+| Parameter | Type | Description | Example |
+| --- | --- | --- | --- |
+| name | ParameterId | The parameter identifier. | param_id_variable |
+| value | float | The value to set. | `1.0` |
+| ignoreseekspeed | bool | Optional. Whether to ignore the parameter's seek speed and set the value immediately | `false` |
+
+```lua
+local My_Event_Description = get_event_by_id("{000000000-0000-0000-0000-000000000000}")
+local ghost_parameter_description = My_Event_Description:get_parameter_description_by_name("ghost")
+local ghost_parameter_id = ghost_parameter_description.id
+-- Alternatively, you could call 'My_Event_Description:get_parameter_id_by_name("ghost")'
+
+My_Event_Instance:start()
+
+My_Event_Instance:set_parameter_by_id(ghost_parameter_id, 1.0)
+```
+
+### NOTES
+ - For `get_parameter_description_by_index()`, the order of parameters retrieved by index may not match what is shown in FMOD Studio. 
 
 ## Getting parameters
 
