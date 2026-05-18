@@ -74,6 +74,8 @@ Parameter Identifiers or IDs are another method used to access the parameters of
 
 When you set a parameter by name, FMOD Studio must do an internal name-to-ID lookup to convert the parameter name into an ID. Using a parameter ID may be preferable for performance since using parameter IDs skips the internal name-to-id conversion step.
 
+## Getting Parameter IDs
+
 There are two primary methods for getting an FMOD Parameter ID.
 
 Using `get_parameter_description_by_name()` or `get_parameter_description_by_index()` which both return a `ParameterDescription` that contains the `ParameterId`.
@@ -90,9 +92,11 @@ Using `get_parameter_id_by_name()` which internally gets the event parameter's `
 optional<ParameterDescription> get_parameter_id_by_name(string name)
 ```
 
-<br/>
+## Setting Parameter IDs
 
-Full example of `set_parameter_by_id()`
+Parameter IDs can be set using any variation of `set_parameter_by_id()` or `set_parameter_by_id_with_label()`
+
+Example of `set_parameter_by_id()`
 
 | Parameter | Type | Description | Example |
 | --- | --- | --- | --- |
