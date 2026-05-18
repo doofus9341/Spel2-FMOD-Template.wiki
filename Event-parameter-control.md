@@ -86,6 +86,14 @@ optional<ParameterDescription> get_parameter_description_by_name(string name)
 optional<ParameterDescription> get_parameter_description_by_index(int index)
 ```
 
+If using `get_parameter_description_by_index()` you can use, `get_parameter_description_count()` which will return the number of parameters in the event.
+
+```lua
+optional<int> get_parameter_description_count()
+```
+
+Together `get_parameter_description_count()` and `get_parameter_description_by_index()` can be used to enumerate an events parameters.
+
 Using `get_parameter_id_by_name()` which internally gets the event parameter's `ParameterDescription`, but only returns the `ParameterId`.
 
 ```lua
@@ -119,5 +127,7 @@ My_Event_Instance:set_parameter_by_id(ghost_parameter_id, 1.0)
 ```
 
 ## Getting parameters
+
+In addition to setting parameters, it is also possible to get their value.
 
 TODO.
