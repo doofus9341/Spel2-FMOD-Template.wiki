@@ -23,7 +23,7 @@ My_Event_Instance:set_parameter_by_name("trigger", 1.0, true)
 
 Internally, calling variants of `set_parameter_by_name()` or `set_parameter_by_id()` without an `ignoreseekspeed` argument is equivalent to calling them with an `ignoreseekspeed` argument of `false`.
 
-### Parameter Labels
+## Parameter Labels
 
 Labeled parameters are a type of parameter that use strings or labels instead of float values. This allows you to define a list of strings in the FMOD Studio project that map to different values.
 
