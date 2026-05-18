@@ -92,6 +92,9 @@ Using `get_parameter_id_by_name()` which internally gets the event parameter's `
 optional<ParameterDescription> get_parameter_id_by_name(string name)
 ```
 
+### NOTES
+ - For `get_parameter_description_by_index()`, the order of parameters retrieved by index may not match what is shown in FMOD Studio. 
+
 ## Setting Parameter IDs
 
 Parameter IDs can be set using any variation of `set_parameter_by_id()` or `set_parameter_by_id_with_label()`
@@ -114,9 +117,6 @@ My_Event_Instance:start()
 
 My_Event_Instance:set_parameter_by_id(ghost_parameter_id, 1.0)
 ```
-
-### NOTES
- - For `get_parameter_description_by_index()`, the order of parameters retrieved by index may not match what is shown in FMOD Studio. 
 
 ## Getting parameters
 
