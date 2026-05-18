@@ -49,6 +49,8 @@ Instead of having to keep track of which value maps to which reaction, you could
 | "Npc_4_neu" | NPC_4_neutral |
 | "Npc_4_pos" | NPC_4_positive |
 
+<br/>
+
 The labeled parameters of a `CustomEventInstance` can be be controlled using either variation of `set_parameter_by_name_with_label()` and `set_parameter_by_id_with_label()`.
 
 Example of `set_parameter_by_name_with_label()`
