@@ -90,6 +90,8 @@ Using `get_parameter_id_by_name()` which internally gets the event parameter's `
 optional<ParameterDescription> get_parameter_id_by_name(string name)
 ```
 
+<br/>
+
 Full example of `set_parameter_by_id()`
 
 | Parameter | Type | Description | Example |
