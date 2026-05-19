@@ -130,4 +130,19 @@ My_Event_Instance:set_parameter_by_id(ghost_parameter_id, 1.0)
 
 In addition to setting parameters, it is also possible to get their value.
 
-TODO.
+```lua
+optional<float> get_parameter_by_name(string name)
+
+optional<float> get_parameter_by_id(ParameterId id)
+```
+
+Example:
+
+```lua
+local My_Event_Description = get_event_by_id("{000000000-0000-0000-0000-000000000000}")
+local My_Event_Instance = My_Event_Description:create_instance()
+
+My_Event_Instance:start()
+
+local parameter_value = My_Event_Instance:get_parameter_by_name("trigger")
+```
