@@ -2,5 +2,5 @@
 - [[Setting up FMOD Studio|Setting-up-FMOD-Studio]]
 - [[Creating events|Creating-events]]
 - [[Loading and playing events|Loading-and-playing-events]]
-- [[Using parameters in events|Using-parameters-in-events]]
+- [[Event parameter control|Event-parameter-control]]
 - [[Muting vanilla music|Muting-vanilla-music]]
