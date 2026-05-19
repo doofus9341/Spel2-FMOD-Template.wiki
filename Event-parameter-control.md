@@ -126,7 +126,7 @@ My_Event_Instance:start()
 My_Event_Instance:set_parameter_by_id(ghost_parameter_id, 1.0)
 ```
 
-## Getting parameters
+## Getting Parameter Values
 
 In addition to setting parameters, it is also possible to get their value.
 
