@@ -97,7 +97,7 @@ Together `get_parameter_description_count()` and `get_parameter_description_by_i
 Using `get_parameter_id_by_name()` which internally gets the event parameter's `ParameterDescription`, but only returns the `ParameterId`.
 
 ```lua
-optional<ParameterDescription> get_parameter_id_by_name(string name)
+optional<ParameterId> get_parameter_id_by_name(string name)
 ```
 
 ### NOTES
